@@ -183,7 +183,7 @@ img { display: block; max-width: 100%; }
 .hero-bg {
   position: absolute;
   inset: -5%;
-  background: url("../images/facade-jardin-hero.webp") center 40% / cover no-repeat;
+  background: url("../images/hero-reserve-cousteau.jpg") center 35% / cover no-repeat;
   animation: kenburns 24s ease-in-out infinite alternate;
 }
 
