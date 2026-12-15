@@ -1,4 +1,39 @@
+# Accès ouvert à tous les robots, y compris ceux des assistants IA
+# (recherche en direct et entraînement). Le livret voyageurs est protégé
+# par un code, il n'est pas accessible même si la page est indexée.
+
 User-agent: *
+Allow: /
+
+# Robots des assistants IA, déclarés explicitement
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://caboua.github.io/guadeloupe/sitemap.xml
