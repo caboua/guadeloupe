@@ -377,22 +377,32 @@ img { display: block; max-width: 100%; }
 .galerie { background: var(--paper-2); }
 
 .gallery {
-  columns: 3 300px;
-  column-gap: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
 }
 
 .gallery figure {
   position: relative;
-  margin-bottom: 18px;
+  margin: 0;
   overflow: hidden;
   cursor: zoom-in;
-  break-inside: avoid;
 }
 
 .gallery img {
+  display: block;
   width: 100%;
-  height: auto;          /* sans cela, l'attribut height du HTML etire la photo */
+  height: auto;
+  aspect-ratio: 4 / 5;    /* toutes les vignettes au meme format : rangees alignees */
+  object-fit: cover;
   transition: transform .6s ease, filter .6s ease;
+}
+
+@media (max-width: 900px) {
+  .gallery { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+}
+@media (max-width: 560px) {
+  .gallery { grid-template-columns: 1fr; }
 }
 
 .gallery figure::after {
