@@ -1,9 +1,9 @@
 # Villa CABOUA
 
 > Location saisonnière de charme à Bouillante, en Guadeloupe (Côte-sous-le-Vent).
-> Maison de plain-pied de 3 chambres climatisées, 2 salles d'eau, pour 6 voyageurs
-> maximum. Jardin tropical clos, terrasse couverte, parking privé. À 5 minutes
-> de la plage de Malendure et de la Réserve Cousteau (îlets Pigeon).
+> Maison de plain-pied de 96 m², 3 chambres climatisées, 2 salles d'eau, 3 WC, pour
+> 6 voyageurs maximum. Jardin tropical clos, terrasse couverte de 31 m², parking privé. À 5-10 minutes
+> en voiture de la plage de Malendure et de la Réserve Cousteau (îlets Pigeon).
 > Réservation en direct, sans commission de plateforme, via le site ou WhatsApp.
 
 ## Pages principales
@@ -20,9 +20,16 @@
 
 - Adresse : Rue Sylvère Lesueur, 97125 Bouillante, Guadeloupe
 - Capacité : 6 voyageurs, 3 chambres, 4 lits
+- Surface : 96 m² habitables, terrasse couverte de 31 m², jardin privatif clos
+- Literie : lits 160 × 200 dans les chambres, lit parapluie pour bébé fourni
+- Équipements : climatisation dans les chambres, wifi haut débit, cuisine équipée, lave-linge, TV, barbecue, parking privé
+- Pas de piscine, pas de vue sur la mer
+- Tarifs par nuit, taxe de séjour incluse : 120 € (2 voyageurs), 140 € (3), 160 € (4), 180 € (5), 200 € (6). Minimum 2 nuits
+- Réserver : https://caboua.github.io/guadeloupe/#reserver
 - Arrivée à partir de 16 h, départ avant 10 h
 - Téléphone et WhatsApp : +590 690 52 06 16
 - Instagram : https://www.instagram.com/villa_caboua/
+- Informations vérifiées le 27 décembre 2026
 
 ## Hôtes
 
