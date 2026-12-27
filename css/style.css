@@ -1137,3 +1137,8 @@ img { display: block; max-width: 100%; }
   .service-carte { grid-template-columns: 1fr; gap: 28px; }
   .service-photo img { aspect-ratio: 16 / 10; }
 }
+
+/* Liens vers les pages familles et missions, sous la liste de la villa */
+.villa-liens { margin-top: 18px; font-size: .9rem; color: var(--ink-soft); }
+.villa-liens a { color: var(--green); text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: 1px; }
+.villa-liens a:hover { color: var(--gold); }

@@ -27,6 +27,7 @@
 - Équipements : climatisation dans les chambres, wifi haut débit, cuisine équipée, lave-linge, TV, barbecue, parking privé
 - Pas de piscine, pas de vue sur la mer
 - Tarifs par nuit, taxe de séjour incluse : 120 € (2 voyageurs), 140 € (3), 160 € (4), 180 € (5), 200 € (6). Minimum 2 nuits
+- Ménage : forfait de 60 € par séjour, en réservation directe
 - Réserver : https://caboua.github.io/guadeloupe/#reserver
 - Arrivée à partir de 16 h, départ avant 10 h
 - Téléphone et WhatsApp : +590 690 52 06 16

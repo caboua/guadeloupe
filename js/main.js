@@ -289,7 +289,7 @@ const billing = document.getElementById("bkBilling");
 
 const texteBase = `
   <p class="bk-base"><strong>À partir de 120&nbsp;€ / nuit</strong> pour 2 personnes.</p>
-  <p class="bk-note">Minimum ${MIN_NUITS} nuits · bébé gratuit (lit parapluie fourni), aucun frais caché.</p>
+  <p class="bk-note">Minimum ${MIN_NUITS} nuits · bébé gratuit (lit parapluie fourni) · forfait ménage de 60&nbsp;€ par séjour.</p>
 `;
 
 function majDatesAffichees() {
@@ -329,7 +329,7 @@ function afficherFacture(erreur) {
     <div class="bk-row"><span>${personnes} voyageur${personnes > 1 ? "s" : ""}${bebes ? ` + ${bebes} bébé${bebes > 1 ? "s" : ""}` : ""}</span></div>
     <div class="bk-row"><span>${nuits} nuit${nuits > 1 ? "s" : ""} × ${pn}&nbsp;€</span><span>${total}&nbsp;€</span></div>
     <div class="bk-total"><span>Total</span><span>${total}&nbsp;€</span></div>
-    <p class="bk-note">Aucun frais supplémentaire.</p>
+    <p class="bk-note">À ajouter&nbsp;: forfait ménage de 60&nbsp;€ par séjour.</p>
   `;
 
   majLiens(nuits, pn, total);
