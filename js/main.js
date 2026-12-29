@@ -15,6 +15,59 @@ const MIN_NUITS = 2;
 const MAX_PERSONNES = 6;
 const MAX_BEBES = 1;
 
+/* Langue de la page : <html lang="en"> pour la version anglaise (/en/) */
+const EN = document.documentElement.lang === "en";
+const LOCALE = EN ? "en-US" : "fr-FR";
+const T = EN ? {
+  sync: "Availability synced with Airbnb and Booking.com.",
+  syncKo: "Availability is indicative — please confirm your dates on WhatsApp.",
+  base: `<p class="bk-base"><strong>From €120 / night</strong> for 2 guests.</p>
+  <p class="bk-note">${MIN_NUITS}-night minimum · babies stay free (travel cot provided) · cleaning fee €60 per stay.</p>`,
+  overlap: "These dates include nights that are already booked — your selection has been reset.",
+  min: `Minimum stay: ${MIN_NUITS} nights.`,
+  guests: n => `${n} guest${n > 1 ? "s" : ""}`,
+  babies: n => ` + ${n} bab${n > 1 ? "ies" : "y"}`,
+  nights: n => `${n} night${n > 1 ? "s" : ""}`,
+  fee: "Plus: cleaning fee of €60 per stay.",
+  price: n => `€${n}`,
+  subject: "Booking request — Villa CABOUA",
+  message: (a, d, nuits, pers, bb, pn, total) => `Hello,
+
+I would like to book Villa CABOUA.
+
+Arrival: ${a}
+Departure: ${d}
+${nuits} night(s) — ${pers} guest(s)${bb ? " + " + bb + " baby" : ""}
+
+Rate: ${nuits} × €${pn} = €${total} (+ €60 cleaning fee)
+
+Thank you!`
+} : {
+  sync: "Disponibilités synchronisées avec Airbnb et Booking.",
+  syncKo: "Disponibilités indicatives — confirmez vos dates par WhatsApp.",
+  base: `<p class="bk-base"><strong>À partir de 120&nbsp;€ / nuit</strong> pour 2 personnes.</p>
+  <p class="bk-note">Minimum ${MIN_NUITS} nuits · bébé gratuit (lit parapluie fourni) · forfait ménage de 60&nbsp;€ par séjour.</p>`,
+  overlap: "Ces dates englobent un séjour déjà réservé — la sélection a été réinitialisée.",
+  min: `Séjour minimum : ${MIN_NUITS} nuits.`,
+  guests: n => `${n} voyageur${n > 1 ? "s" : ""}`,
+  babies: n => ` + ${n} bébé${n > 1 ? "s" : ""}`,
+  nights: n => `${n} nuit${n > 1 ? "s" : ""}`,
+  fee: "À ajouter&nbsp;: forfait ménage de 60&nbsp;€ par séjour.",
+  price: n => `${n}&nbsp;€`,
+  subject: "Réservation Villa CABOUA",
+  message: (a, d, nuits, pers, bb, pn, total) => `Bonjour,
+
+Je souhaite réserver la Villa CABOUA.
+
+Arrivée : ${a}
+Départ : ${d}
+${nuits} nuit(s) — ${pers} voyageur(s)${bb ? " + " + bb + " bébé(s)" : ""}
+
+Tarif : ${nuits} × ${pn} € = ${total} €
+
+Merci !`
+};
+
 /* Tarif par nuit selon le nombre de voyageurs */
 function prixNuit(personnes) {
   if (personnes <= 2) return 120;
@@ -39,7 +92,7 @@ function fromISO(iso) {
 
 function formatFR(iso) {
   if (!iso) return "—";
-  return fromISO(iso).toLocaleDateString("fr-FR", {
+  return fromISO(iso).toLocaleDateString(LOCALE, {
     day: "numeric", month: "short", year: "numeric"
   });
 }
@@ -174,9 +227,9 @@ async function chargerDispos() {
     });
 
     disposChargees = true;
-    info.textContent = "Disponibilités synchronisées avec Airbnb et Booking.";
+    info.textContent = T.sync;
   } catch {
-    info.textContent = "Disponibilités indicatives — confirmez vos dates par WhatsApp.";
+    info.textContent = T.syncKo;
   }
   rendreCalendrier();
 }
@@ -196,7 +249,7 @@ function rendreCalendrier() {
   const annee = moisAffiche.getFullYear();
   const mois = moisAffiche.getMonth();
 
-  calTitle.textContent = moisAffiche.toLocaleDateString("fr-FR", {
+  calTitle.textContent = moisAffiche.toLocaleDateString(LOCALE, {
     month: "long", year: "numeric"
   });
 
@@ -287,10 +340,7 @@ const persCount = document.getElementById("persCount");
 const babyCount = document.getElementById("babyCount");
 const billing = document.getElementById("bkBilling");
 
-const texteBase = `
-  <p class="bk-base"><strong>À partir de 120&nbsp;€ / nuit</strong> pour 2 personnes.</p>
-  <p class="bk-note">Minimum ${MIN_NUITS} nuits · bébé gratuit (lit parapluie fourni) · forfait ménage de 60&nbsp;€ par séjour.</p>
-`;
+const texteBase = T.base;
 
 function majDatesAffichees() {
   document.getElementById("bkStart").textContent = formatFR(selStart);
@@ -305,7 +355,7 @@ function nuitsSelection() {
 function afficherFacture(erreur) {
   if (erreur === "chevauche") {
     billing.innerHTML = texteBase +
-      `<p class="bk-warn">Ces dates englobent un séjour déjà réservé — la sélection a été réinitialisée.</p>`;
+      `<p class="bk-warn">${T.overlap}</p>`;
     return;
   }
 
@@ -318,7 +368,7 @@ function afficherFacture(erreur) {
 
   if (nuits < MIN_NUITS) {
     billing.innerHTML = texteBase +
-      `<p class="bk-warn">Séjour minimum : ${MIN_NUITS} nuits.</p>`;
+      `<p class="bk-warn">${T.min}</p>`;
     return;
   }
 
@@ -326,34 +376,24 @@ function afficherFacture(erreur) {
   const total = pn * nuits;
 
   billing.innerHTML = `
-    <div class="bk-row"><span>${personnes} voyageur${personnes > 1 ? "s" : ""}${bebes ? ` + ${bebes} bébé${bebes > 1 ? "s" : ""}` : ""}</span></div>
-    <div class="bk-row"><span>${nuits} nuit${nuits > 1 ? "s" : ""} × ${pn}&nbsp;€</span><span>${total}&nbsp;€</span></div>
-    <div class="bk-total"><span>Total</span><span>${total}&nbsp;€</span></div>
-    <p class="bk-note">À ajouter&nbsp;: forfait ménage de 60&nbsp;€ par séjour.</p>
+    <div class="bk-row"><span>${T.guests(personnes)}${bebes ? T.babies(bebes) : ""}</span></div>
+    <div class="bk-row"><span>${T.nights(nuits)} × ${T.price(pn)}</span><span>${T.price(total)}</span></div>
+    <div class="bk-total"><span>Total</span><span>${T.price(total)}</span></div>
+    <p class="bk-note">${T.fee}</p>
   `;
 
   majLiens(nuits, pn, total);
 }
 
 function messageReservation(nuits, pn, total) {
-  return `Bonjour,
-
-Je souhaite réserver la Villa CABOUA.
-
-Arrivée : ${formatFR(selStart)}
-Départ : ${formatFR(selEnd)}
-${nuits} nuit(s) — ${personnes} voyageur(s)${bebes ? " + " + bebes + " bébé(s)" : ""}
-
-Tarif : ${nuits} × ${pn} € = ${total} €
-
-Merci !`;
+  return T.message(formatFR(selStart), formatFR(selEnd), nuits, personnes, bebes, pn, total);
 }
 
 function majLiens(nuits, pn, total) {
   const msg = encodeURIComponent(messageReservation(nuits, pn, total));
   document.getElementById("btnWhatsApp").href = `https://wa.me/${WHATSAPP}?text=${msg}`;
   document.getElementById("btnMail").href =
-    `mailto:${MAIL}?subject=${encodeURIComponent("Réservation Villa CABOUA")}&body=${msg}`;
+    `mailto:${MAIL}?subject=${encodeURIComponent(T.subject)}&body=${msg}`;
 }
 
 function majCompteurs() {

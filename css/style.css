@@ -1142,3 +1142,7 @@ img { display: block; max-width: 100%; }
 .villa-liens { margin-top: 18px; font-size: .9rem; color: var(--ink-soft); }
 .villa-liens a { color: var(--green); text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: 1px; }
 .villa-liens a:hover { color: var(--gold); }
+
+/* Lien de changement de langue (FR / EN) dans le menu */
+.nav-links .nav-lang { font-weight: 600; letter-spacing: .12em; opacity: .85; }
+.nav-links .nav-lang:hover { opacity: 1; }
